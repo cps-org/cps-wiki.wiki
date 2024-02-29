@@ -14,14 +14,64 @@ initial environment (a container?) would be appropriate for setting up a basic t
 
 -->
 
-<!--
-This is where how-to guides would go... when there is at least one.
-
-For instance, a guide for hand-writing a CPS file for a typical LFS C library would be useful.
-
-## How-To Guides
-
 __Specific steps to solve specific problems!__
+
+### Cookbook
+
+__How do I write a CPS file for a given type of project?__
+
+#### Single Static Library
+
+In a file called `fmt.cps`:
+
+```json
+{
+  "name": "fmt",
+  "description": "An open-source formatting library providing a fast and safe alternative to C stdio and C++ iostreams.",
+  "license": "MIT",
+  "version": "10.2.1",
+  "type": "archive",
+  "definitions": ["FMT_HEADER_ONLY=0"],
+  "requires": [],
+  "includes": "@prefix@/include",
+  "location": "@prefix@/lib64/libfmt.a"
+}
+```
+
+<!--
+#### Single Shared Library
+
+In a file called `fmt.cps`:
+
+```json
+TODO
+```
+
+#### Single Header-Only Library
+
+In a file called `fmt.cps`:
+
+```json
+TODO
+```
+
+#### Project with Static, Shared, and Header-Only Flavors
+
+In a file called `fmt.cps`:
+
+```json
+TODO
+```
+
+#### Project with One Public Library and Some Hidden Libraries
+
+By "hidden", we mean users of this project will not directly reference the "hidden" libraries. Various build tools, especially linkers, will need to understand those implementation details to serve their functions.
+
+In a file called `krb5.cps`:
+
+```json
+TODO
+```
 
 ***
 
