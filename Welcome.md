@@ -30,11 +30,16 @@ In a file called `fmt.cps`:
   "description": "An open-source formatting library providing a fast and safe alternative to C stdio and C++ iostreams.",
   "license": "MIT",
   "version": "10.2.1",
-  "type": "archive",
-  "definitions": ["FMT_HEADER_ONLY=0"],
-  "requires": [],
-  "includes": "@prefix@/include",
-  "location": "@prefix@/lib64/libfmt.a"
+  "default_components": [ "fmt" ],
+  "components": {
+    "fmt": {
+      "type": "archive",
+      "definitions": ["FMT_HEADER_ONLY=0"],
+      "requires": [],
+      "includes": "@prefix@/include",
+      "location": "@prefix@/lib64/libfmt.a"
+    }
+  }
 }
 ```
 
