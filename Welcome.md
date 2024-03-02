@@ -43,6 +43,12 @@ In a file called `fmt.cps`:
 }
 ```
 
+Note:
+
+* The library would be of the `archive` type.
+* The `location` is the location of the library binary file.
+* The "header-only" preprocessor definition is explicitly disabled.
+
 #### Single Shared Library
 
 In a file called `fmt.cps`:
@@ -66,22 +72,42 @@ In a file called `fmt.cps`:
 }
 ```
 
-<!--
-#### Single Shared Library
+Note:
 
-In a file called `fmt.cps`:
-
-```json
-TODO
-```
+* The library would be of the `dylib` type.
+* The `location` is the location of the library to be linked in downstream projects.
+* The "header-only" preprocessor definition is explicitly disabled.
+* TODO: What about RUNPATH?
 
 #### Single Header-Only Library
 
 In a file called `fmt.cps`:
 
 ```json
-TODO
+{
+  "name": "fmt",
+  "description": "An open-source formatting library providing a fast and safe alternative to C stdio and C++ iostreams.",
+  "license": "MIT",
+  "version": "10.2.1",
+  "default_components": [ "fmt" ],
+  "components": {
+    "fmt": {
+      "type": "interface",
+      "definitions": ["FMT_HEADER_ONLY=1"],
+      "requires": [],
+      "includes": "@prefix@/include",
+    }
+  }
+}
 ```
+
+Note:
+
+* The library would be of the `interface` type.
+* For this library, a different preprocessor definition for `FMT_HEADER_ONLY` is needed.
+* There is no `location` field provided. 
+
+<!--
 
 #### Project with Static, Shared, and Header-Only Flavors
 
