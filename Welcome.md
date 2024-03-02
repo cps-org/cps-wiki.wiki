@@ -43,6 +43,29 @@ In a file called `fmt.cps`:
 }
 ```
 
+#### Single Shared Library
+
+In a file called `fmt.cps`:
+
+```json
+{
+  "name": "fmt",
+  "description": "An open-source formatting library providing a fast and safe alternative to C stdio and C++ iostreams.",
+  "license": "MIT",
+  "version": "10.2.1",
+  "default_components": [ "fmt" ],
+  "components": {
+    "fmt": {
+      "type": "dylib",
+      "definitions": ["FMT_HEADER_ONLY=0"],
+      "requires": [],
+      "includes": "@prefix@/include",
+      "location": "@prefix@/lib64/libfmt.so"
+    }
+  }
+}
+```
+
 <!--
 #### Single Shared Library
 
