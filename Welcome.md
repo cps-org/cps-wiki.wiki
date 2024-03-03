@@ -177,6 +177,18 @@ Historically, dependency management for natively compiled languages has been pai
 
 ### How to Write a CPS File
 
+#### For Project Maintainers
+
+Mostly, you won't write CPS files. It is expected that build systems will be able to be much more precise, consistent, and efficient about providing this metadata. It is recommended that projects work with the maintainers of their build systems to provide seamless CPS support.
+
+When CPS is fully adopted, it should mostly be use to allow various tools talk about dependency graphs with one another, especially different build environments and build systems. This will be analogous to how debug information is used to allow compilers and debuggers to share information about compiled binaries. Most users do not need to understand how this debug information is encoded, though it is helpful to know it exists and how to ensure it is provided as appropriate.
+
+That being said, there will be situations where project maintainers may need to author a CPS file, so further documentation is available here to help people learn about constructing CPS files in more detail. 
+
+#### For Packagers and Build System Maintainers
+
+If you're ensuring your packages have good CPS files or implementing CPS support in a build system, you will need to understand CPS files in more detail.
+
 Most CPS files will be simple. The first examples [in the CPS Cookbook](https://github.com/cps-org/cps-wiki/wiki/Welcome/_edit#cookbook) should be the most common examples, especially as the CPS ecosystem develops.
 
 The primary purpose of a CPS file is to provide a defined schema for describing intention of the original authors and packagers of a library. The files should objectively describe the library as deployed. This will primarily consist of describing built files on disk, how they were built, what headers they provide, and what dependencies that library exposes to consumers.
