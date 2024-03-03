@@ -169,13 +169,17 @@ TODO
 
 ### Motivation
 
+_Why is CPS being developed?_
+
 See the CppCon 2023 talk called [Libraries: A First Step Toward Standard C++ Dependency Management](https://www.youtube.com/watch?v=IwuBZpLUq8Q) by Bill Hoffman and Bret Brown to understand the motivation and goals for CPS.
 
 In short, CPS attempts to be a metadata file format to allow better interoperability across the build systems of different projects. It's important to have specific interfaces and protocols for how projects cooperate because natively compiled languages do have nuanced requirements regarding how they are linked together. Certain decisions, as detailed as specific flags used to compile specific files, need to be communicated and followed consistently for correct and productive software development in natively compiled languages. Implications of these difficulties have been far-reaching and have held back innovation and progress in tooling, dependency management, and even a development of a robust library ecosystem.
 
 Historically, dependency management for natively compiled languages has been painstaking and bug-prone, but CPS hopes to provide a path forward.
 
-### How to Write a CPS File
+### Authoring CPS
+
+_What do I need to know about writing CPS files?_
 
 #### For Project Maintainers
 
