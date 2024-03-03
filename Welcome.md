@@ -14,11 +14,13 @@ initial environment (a container?) would be appropriate for setting up a basic t
 
 -->
 
-__Specific steps to solve specific problems!__
+## How-To Guides
+
+_Specific steps to solve specific problems!_
 
 ### Cookbook
 
-__How do I write a CPS file for a given type of project?__
+_How do I write a CPS file for a given type of project?_
 
 #### Single Static Library
 
@@ -107,15 +109,45 @@ Note:
 * For this library, a different preprocessor definition for `FMT_HEADER_ONLY` is needed.
 * There is no `location` field provided. 
 
-<!--
-
-#### Project with Static, Shared, and Header-Only Flavors
+#### Library Providing Both Shared and Static Options
 
 In a file called `fmt.cps`:
 
 ```json
-TODO
+{
+  "name": "fmt",
+  "description": "An open-source formatting library providing a fast and safe alternative to C stdio and C++ iostreams.",
+  "license": "MIT",
+  "version": "10.2.1",
+  "default_components": [ ":shared" ],
+  "components": {
+    "shared": {
+      "type": "dylib",
+      "definitions": ["FMT_HEADER_ONLY=0"],
+      "requires": [],
+      "includes": "@prefix@/include",
+      "location": "@prefix@/lib64/libfmt.so"
+    },
+    "static": {
+      "type": "archive",
+      "definitions": ["FMT_HEADER_ONLY=0"],
+      "requires": [],
+      "includes": "@prefix@/include",
+      "location": "@prefix@/lib64/libfmt.a"
+    }
+  }
+}
 ```
+
+Note:
+
+* There are two "components", one for the static version of the library and one for the shared version.
+* The shared version of the library is the default version in this arrangement, but it's possible to specify otherwise.
+* See the simple static and shared examples for notes on specific fields.
+* TODO: What about RUNPATH?
+* TODO: Do the static and shared versions conflict?
+
+<!--
 
 #### Project with One Public Library and Some Hidden Libraries
 
