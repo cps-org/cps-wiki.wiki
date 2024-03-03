@@ -167,7 +167,22 @@ TODO
 
 *Concepts, context, and other ways to grow understanding.*
 
+### Motivation
+
 See the CppCon 2023 talk called [Libraries: A First Step Toward Standard C++ Dependency Management](https://www.youtube.com/watch?v=IwuBZpLUq8Q) by Bill Hoffman and Bret Brown to understand the motivation and goals for CPS.
+
+In short, CPS attempts to be a metadata file format to allow better interoperability across the build systems of different projects. It's important to have specific interfaces and protocols for how projects cooperate because natively compiled languages do have nuanced requirements regarding how they are linked together. Certain decisions, as detailed as specific flags used to compile specific files, need to be communicated and followed consistently for correct and productive software development in natively compiled languages. Implications of these difficulties have been far-reaching and have held back innovation and progress in tooling, dependency management, and even a development of a robust library ecosystem.
+
+Historically, dependency management for natively compiled languages has been painstaking and bug-prone, but CPS hopes to provide a path forward.
+
+### How to Write a CPS File
+
+Most CPS files will be simple. The first examples [in the CPS Cookbook](https://github.com/cps-org/cps-wiki/wiki/Welcome/_edit#cookbook) should be the most common examples, especially as the CPS ecosystem develops.
+
+The primary purpose of a CPS file is to provide a defined schema for describing intention of the original authors and packagers of a library. The files should objectively describe the library as deployed. This will primarily consist of describing built files on disk, how they were built, what headers they provide, and what dependencies that library exposes to consumers.
+
+While there are worse and better ways to build and package libraries, CPS exists partly to describe even mistakes accurately. For instance, it is possible to construct a cyclic dependency graph with CPS. It is wise to avoid cyclic library dependencies, but the CPS project values adaptability of its metadata over perfection. It is expected that tools will develop to help clearly identify problems such as cycles in dependency graphs because CPS data will exist to make that activity possible.
+
 ***
 
 ## Reference Documentation
