@@ -58,6 +58,7 @@ In a file called `fmt.cps`:
 
 ```json
 {
+  "cps_version": "0.11.0",
   "name": "fmt",
   "description": "An open-source formatting library providing a fast and safe alternative to C stdio and C++ iostreams.",
   "license": "MIT",
@@ -87,6 +88,7 @@ In a file called `fmt.cps`:
 
 ```json
 {
+  "cps_version": "0.11.0",
   "name": "fmt",
   "description": "An open-source formatting library providing a fast and safe alternative to C stdio and C++ iostreams.",
   "license": "MIT",
@@ -117,6 +119,7 @@ In a file called `fmt.cps`:
 
 ```json
 {
+  "cps_version": "0.11.0",
   "name": "fmt",
   "description": "An open-source formatting library providing a fast and safe alternative to C stdio and C++ iostreams.",
   "license": "MIT",
@@ -145,6 +148,7 @@ In a file called `fmt.cps`:
 
 ```json
 {
+  "cps_version": "0.11.0",
   "name": "fmt",
   "description": "An open-source formatting library providing a fast and safe alternative to C stdio and C++ iostreams.",
   "license": "MIT",
