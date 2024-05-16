@@ -2,6 +2,36 @@
 
 Hi! Thanks for your interest into the Common Package Specification (CPS). These documents are intended to supplement the specification itself with community-editable tutorials, guides, and other explanations.
 
+## FAQ
+
+### What is CPS?
+
+CPS is a schema for JSON files. Those files describe libraries as built and installed on a filesystem. Currently CPS is targeting C, C++, and Fortran projects, but the project will be extensible to support other languages. The main purpose of CPS is to provide interoperability mechanisms across various tools, with interoperation across build systems as an initial target.
+
+### What is a library?
+
+One of the challenges in modern development for natively compiled libraries is that there is no standard or de facto definition for what a library is, exactly. To CPS, a library has a definition -- an entry in a CPS file. All of the following are describable with CPS JSON files:
+
+* static libraries
+* shared libraries
+* header-only libraries
+* deployed object files
+* collections of flags modeled as a library
+
+### What tools use CPS?
+
+No tools currently use CPS, though there is active research to add CPS support to the CMake build system. There is also interest and collaboration with maintainers of popular C++ ecosystems. Also, an open source project called [cps-config](https://github.com/cps-org/cps-wiki) has been launched to assist in interacting with installed CPS files from the command line and potentially build systems. Contributors welcome!
+
+### How does CPS relate to the ISO C++ Standard?
+
+It is premature to standardize CPS right now, but it is a goal of the project to propose an addition to a to-be-created ISO C++ Ecosystem Standard as soon as there is sufficient adoption experience to justify that step.
+
+### How would I use CPS?
+
+Generally, it is not expected that end users would interact with CPS files directly. Instead, it will be a way for various tools to communicate with one another about what a library is and how to use it.
+
+End user exposure to CPS files would probably be limited to troubleshooting workflows when tools are not interoperating as expected. For instance, looking for inaccurate fields or sharing contents of CPS files in bug reports.
+
 <!--
 This is where tutorials would go... when there is at least one tutorial.
 
