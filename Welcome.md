@@ -67,7 +67,7 @@ In a file called `fmt.cps`:
   "components": {
     "fmt": {
       "type": "archive",
-      "definitions": ["FMT_HEADER_ONLY=0"],
+      "definitions": {"*": {"FMT_HEADER_ONLY": "0"}},
       "requires": [],
       "includes": ["@prefix@/include"],
       "location": "@prefix@/lib64/libfmt.a"
@@ -97,7 +97,7 @@ In a file called `fmt.cps`:
   "components": {
     "fmt": {
       "type": "dylib",
-      "definitions": ["FMT_HEADER_ONLY=0"],
+      "definitions": {"*": {"FMT_HEADER_ONLY": "0"}},
       "requires": [],
       "includes": ["@prefix@/include"],
       "location": "@prefix@/lib64/libfmt.so"
@@ -128,7 +128,7 @@ In a file called `fmt.cps`:
   "components": {
     "fmt": {
       "type": "interface",
-      "definitions": ["FMT_HEADER_ONLY=1"],
+      "definitions": {"*": {"FMT_HEADER_ONLY": "1"}},
       "requires": [],
       "includes": ["@prefix@/include"],
     }
@@ -157,14 +157,14 @@ In a file called `fmt.cps`:
   "components": {
     "shared": {
       "type": "dylib",
-      "definitions": ["FMT_HEADER_ONLY=0"],
+      "definitions": {"*": {"FMT_HEADER_ONLY": "0"}},
       "requires": [],
       "includes": "@prefix@/include",
       "location": "@prefix@/lib64/libfmt.so"
     },
     "static": {
       "type": "archive",
-      "definitions": ["FMT_HEADER_ONLY=0"],
+      "definitions": {"*": {"FMT_HEADER_ONLY": "0"}},
       "requires": [],
       "includes": "@prefix@/include",
       "location": "@prefix@/lib64/libfmt.a"
