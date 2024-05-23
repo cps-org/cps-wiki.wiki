@@ -69,7 +69,7 @@ In a file called `fmt.cps`:
       "type": "archive",
       "definitions": ["FMT_HEADER_ONLY=0"],
       "requires": [],
-      "includes": "@prefix@/include",
+      "includes": ["@prefix@/include"],
       "location": "@prefix@/lib64/libfmt.a"
     }
   }
@@ -99,7 +99,7 @@ In a file called `fmt.cps`:
       "type": "dylib",
       "definitions": ["FMT_HEADER_ONLY=0"],
       "requires": [],
-      "includes": "@prefix@/include",
+      "includes": ["@prefix@/include"],
       "location": "@prefix@/lib64/libfmt.so"
     }
   }
@@ -130,7 +130,7 @@ In a file called `fmt.cps`:
       "type": "interface",
       "definitions": ["FMT_HEADER_ONLY=1"],
       "requires": [],
-      "includes": "@prefix@/include",
+      "includes": ["@prefix@/include"],
     }
   }
 }
