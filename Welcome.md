@@ -20,7 +20,7 @@ One of the challenges in modern development for natively compiled libraries is t
 
 ### What tools use CPS?
 
-No tools currently use CPS, though there is active research to add CPS support to the CMake build system. There is also interest and collaboration with maintainers of popular C++ ecosystems. Also, an open source project called [cps-config](https://github.com/cps-org/cps-wiki) has been launched to assist in interacting with installed CPS files from the command line and potentially build systems. Contributors welcome!
+CMake currently has experimental support for both CPS import and CPS export. There is also interest and collaboration with maintainers of popular C++ ecosystems. Also, an open source project called [cps-config](https://github.com/cps-org/cps-wiki) has been launched to assist in interacting with installed CPS files from the command line and potentially build systems. Contributors welcome!
 
 ### How does CPS relate to the ISO C++ Standard?
 
